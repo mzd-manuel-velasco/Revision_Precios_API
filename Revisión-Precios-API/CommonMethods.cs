@@ -1,16 +1,15 @@
-﻿using System;
-using System.Text.RegularExpressions;
+﻿using ClosedXML.Excel;
 using NUnit.Framework;
 using NUnit.Framework.Legacy;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Support.UI;
 using OpenQA.Selenium.Interactions;
-using SeleniumExtras.WaitHelpers;
-using System.Threading;
-using System.Collections.Generic;
+using OpenQA.Selenium.Support.UI;
 using RestSharp;
-using Newtonsoft.Json;
-using ClosedXML.Excel;
+using SeleniumExtras.WaitHelpers;
+using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
+using System.Threading;
 
 
 namespace Revisión_Precios_APITest
@@ -23,9 +22,9 @@ namespace Revisión_Precios_APITest
         private static string userEnviorement = "mazda-qa:qaqwpozxmn09";
         //private static string enviorement = "qa.mdp.mzd.mx";
         private string enviorement = "www.mazda.mx";
-        
 
-        public DealerSession(IWebDriver driver) 
+
+        public DealerSession(IWebDriver driver)
         {
             _driver = driver;
             explicitWait = new WebDriverWait(_driver, TimeSpan.FromSeconds(60));
@@ -34,7 +33,7 @@ namespace Revisión_Precios_APITest
         public void IngresarURL(string enviorementUser, string enviorementQA, string dealerSite)
         {
             _driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(60);
-            _driver.Url = "https://" + enviorementUser + "@" + enviorementQA + "/distribuidores/mazda-"+ dealerSite;
+            _driver.Url = "https://" + enviorementUser + "@" + enviorementQA + "/distribuidores/mazda-" + dealerSite;
             _driver.Manage().Window.Maximize();
             _driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(120);
         }
@@ -88,7 +87,8 @@ namespace Revisión_Precios_APITest
 
             var fluentWaitID = fluentWait.Until(x =>
             {
-                if (sValor == 0) {
+                if (sValor == 0)
+                {
                     x.Navigate().Refresh();
                 }
                 return x.FindElement(By.XPath(objectWait));
@@ -212,17 +212,20 @@ namespace Revisión_Precios_APITest
             }
         }
 
-        public void validateSEO(string siteDealer, string dealerName, string carName, string metaDescripcion, string priceCar) 
+        public void validateSEO(string siteDealer, string dealerName, string carName, string metaDescripcion, string priceCar)
         {
             try
             {
                 string[] wordCarName = carName.Split(' ');
 
-                for (int i =0; i< wordCarName.Length; i++) {
+                for (int i = 0; i < wordCarName.Length; i++)
+                {
 
-                    if (wordCarName[i].Length > 0) {
+                    if (wordCarName[i].Length > 0)
+                    {
 
-                        if(!wordCarName[i].Contains("CX") && !wordCarName[i].Contains("MX")) {
+                        if (!wordCarName[i].Contains("CX") && !wordCarName[i].Contains("MX"))
+                        {
                             wordCarName[i] = char.ToUpper(wordCarName[i][0]) + wordCarName[i].Substring(1).ToLower();
                         }
                     }
@@ -232,7 +235,7 @@ namespace Revisión_Precios_APITest
 
                 this.ValidationContentText(siteDealer, dealerName);
                 this.ValidationContentText(siteDealer, carName);
-                this.ValidationContentText(metaDescripcion, "$"+priceCar);
+                this.ValidationContentText(metaDescripcion, "$" + priceCar);
             }
             catch (Exception err)
             {
@@ -267,7 +270,7 @@ namespace Revisión_Precios_APITest
             }
         }
 
-        public void ValidateImage(IWebElement descriptionCar,string nameImagen)
+        public void ValidateImage(IWebElement descriptionCar, string nameImagen)
         {
 
             try
@@ -283,7 +286,7 @@ namespace Revisión_Precios_APITest
                     MatchCollection matches = rx.Matches(valueSplit);
                     if (matches.Count.Equals(1))
                     {
-                        string valueSplit2 = valueSplit.Replace("-", "").Replace("_","");
+                        string valueSplit2 = valueSplit.Replace("-", "").Replace("_", "");
                         string descripcion2 = nameImage.ToLower().Replace("sedán", "sedan").Replace(" ", "").Replace("-", "").Replace("_", "");
                         string nameimagen2 = nameImagen.ToLower().Replace(" ", "").Replace("-", "").Replace("_", ""); ;
                         this.ValidationContentText(descripcion2, valueSplit2);
@@ -296,7 +299,7 @@ namespace Revisión_Precios_APITest
             {
                 throw err;
             }
-            
+
         }
 
         public System.Collections.IList obtenerListado(string objectFind)
@@ -363,13 +366,13 @@ namespace Revisión_Precios_APITest
 
                     if (verify == true)
                     {
-                        
+
                         IWebElement lnkVehiculos = DealerSession.WaitObjects("//*[@data-analytics-link-description='VEHÍCULOS']", _driver, 0);
                         dealerSession.ClickMethod(lnkVehiculos, _driver);
                         dealerSession.WaitForPageLoad();
 
-                        IWebElement categoVehicle = DealerSession.WaitObjects("//div[@id='categories']/div[@data-category='"+ catVehiculo + "']", _driver, 1);
-                        dealerSession.ClickMethod(categoVehicle,_driver);
+                        IWebElement categoVehicle = DealerSession.WaitObjects("//div[@id='categories']/div[@data-category='" + catVehiculo + "']", _driver, 1);
+                        dealerSession.ClickMethod(categoVehicle, _driver);
 
                         IWebElement imgVehiculo = DealerSession.WaitObjects("//*[@data-analytics-link-description='" + descripcion + "']/div[@class='carBox']/img", _driver, 1);
                         dealerSession.ValidateImage(imgVehiculo, nameImage);
@@ -397,7 +400,7 @@ namespace Revisión_Precios_APITest
                         string txtVehicle = dealerSession.ObtainText("//*[@class='mde-specs-title']");
                         dealerSession.ValidationText(descripcion + " " + modelcar, txtVehicle);
 
-                        
+
                         if (seoCheck)
                         {
                             nameDealer = _driver.Title;
@@ -670,16 +673,16 @@ namespace Revisión_Precios_APITest
                     IWebElement categoVehicle = DealerSession.WaitObjects("//*[contains(@class, 'mdp-navigation')]//*[contains(@class, 'mdp-navigation-flydown')]//*[contains(@class, 'mdp-navigation-flydown__container')]//*[contains(@class, 'modelList')]//*[@id='categories']//*[contains(@data-category, '" + itemExcel.category + "')]", _driver, 1);
                     dealerSession.ClickMethod(categoVehicle, _driver);
 
-                    IWebElement imgVehiculo = DealerSession.WaitObjects("//*[contains(@class, 'mdp-navigation')]//*[contains(@class, 'mdp-navigation-flydown')]//*[contains(@class, 'mdp-navigation-flydown__container')]//*[contains(@class, 'modelList')]//*[contains(@data-analytics-link-description,'" + $"{itemExcel.name} {itemExcel.type}".Trim()+ "')]/div[@class='carBox']/img", _driver, 1);
-                    
+                    IWebElement imgVehiculo = DealerSession.WaitObjects("//*[contains(@class, 'mdp-navigation')]//*[contains(@class, 'mdp-navigation-flydown')]//*[contains(@class, 'mdp-navigation-flydown__container')]//*[contains(@class, 'modelList')]//*[contains(@data-analytics-link-description,'" + $"{itemExcel.name} {itemExcel.type}".Trim() + "')]/div[@class='carBox']/img", _driver, 1);
+
                     dealerSession.ValidateImage(imgVehiculo, itemExcel.image_name);
 
                     dealerSession.OnlyWait();
                     List<IWebElement> textNameCar = new List<IWebElement>(_driver.FindElements(By.XPath("//*[@class='carName']")));
                     List<IWebElement> priceCar = new List<IWebElement>(_driver.FindElements(By.XPath("//*[@class='carPrice']")));
 
-                    var siteTextName = textNameCar[indexExcel+13].Text;
-                    var siteCarPrice = Regex.Replace(priceCar[indexExcel+13].Text.Substring(8, priceCar[indexExcel+13].Text.Length - 9), @"[\r\n]+", "");
+                    var siteTextName = textNameCar[indexExcel + 13].Text;
+                    var siteCarPrice = Regex.Replace(priceCar[indexExcel + 13].Text.Substring(8, priceCar[indexExcel + 13].Text.Length - 9), @"[\r\n]+", "");
 
                     dealerSession.ValidationText(siteTextName, $"{itemExcel.name} {itemExcel.type}".Trim() + $" {itemExcel.model}");
                     dealerSession.ValidationText(siteCarPrice.Trim(), itemExcel.modelPrice);
@@ -694,87 +697,88 @@ namespace Revisión_Precios_APITest
                     dealerSession.ValidationText(siteCarPrice.Trim(), itemExcel.modelPrice);
 
                     if (cardsVersion.Count > 0)
+                    {
+                        IWebElement cardVehicle = DealerSession.WaitObjects("//*[@data-analytics-link-description='IR A VERSIONES']", _driver, 0);
+                        OpenQA.Selenium.Interactions.Actions actions = new OpenQA.Selenium.Interactions.Actions(_driver);
+                        actions.MoveToElement(cardVehicle).Perform();
+                    }
+
+                    foreach (var vehicleOfJson in carsInformationJson.Body.vehicles)
+                    {
+                        if (vehicleOfJson.name == $"{itemExcel.name} {itemExcel.type}".Trim() + $" {itemExcel.model}")
                         {
-                            IWebElement cardVehicle = DealerSession.WaitObjects("//*[@data-analytics-link-description='IR A VERSIONES']", _driver, 0);
-                            OpenQA.Selenium.Interactions.Actions actions = new OpenQA.Selenium.Interactions.Actions(_driver);
-                            actions.MoveToElement(cardVehicle).Perform();
-                        }
-                       
-                        foreach (var vehicleOfJson in carsInformationJson.Body.vehicles)
-                        {
-                            if (vehicleOfJson.name == $"{itemExcel.name} {itemExcel.type}".Trim() + $" {itemExcel.model}")
+                            int indiceVerExcel = 0;
+                            for (int versionsCarIndex = 0; versionsCarIndex < vehicleOfJson.trims.Count; versionsCarIndex++)
                             {
-                                int indiceVerExcel = 0;
-                                for (int versionsCarIndex = 0; versionsCarIndex < vehicleOfJson.trims.Count; versionsCarIndex++)
+                                var arrNameVehicles = new List<string>();
+                                arrNameVehicles.AddRange(vehicleOfJson.trims[versionsCarIndex].name.Split(' '));
+                                var totWordsDes = arrNameVehicles.Count;
+                                var versionJson = "";
+
+                                switch (totWordsDes)
                                 {
-                                    var arrNameVehicles = new List<string>();
-                                    arrNameVehicles.AddRange(vehicleOfJson.trims[versionsCarIndex].name.Split(' '));
-                                    var totWordsDes = arrNameVehicles.Count;
-                                    var versionJson = "";
-
-                                    switch (totWordsDes)
-                                    {
-                                        case 6:
-                                            versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]}";
-                                            break;
-                                        case 7:
-                                            versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]} {arrNameVehicles[5]}";
-                                            break;
-                                        case 8:
-                                            if (arrNameVehicles[2] == "RF")
-                                            {
-                                                versionJson = $"{arrNameVehicles[4]} {arrNameVehicles[5]} {arrNameVehicles[6]}";
-                                            }
-                                            else if(arrNameVehicles[2] == "35°")
-                                            {
-                                                versionJson = $"{arrNameVehicles[5]} {arrNameVehicles[6]}";
-                                            }
-                                            else {
-                                                versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]} {arrNameVehicles[5]} {arrNameVehicles[6]}";
-                                            }
-                                            break;
-                                        default:
-                                            versionJson = $"{arrNameVehicles[3]}";
-                                            break;
-                                    }
-
-                                    switch(itemExcel.name)
-                                    {
-                                        case "MAZDA2":
-                                            if (arrNameVehicles[totWordsDes - 1] == "TA" && (versionJson == "I" || versionJson == "I SPORT"))
-                                            {
-                                                indiceVerExcel = indiceVerExcel - 1;
-                                                int precioTA = int.Parse(itemExcel.versions[indiceVerExcel].price.Replace(",", ""));
-                                                itemExcel.versions[indiceVerExcel].price = (precioTA + 10000).ToString();
-                                            }
-                                            break;
-
-                                        case "MAZDA3":
-                                            if (arrNameVehicles[totWordsDes - 1] == "TA" && itemExcel.type.Contains("SEDÁN") && versionJson == "I")
-                                            {
-                                                indiceVerExcel = indiceVerExcel - 1;
-                                                int precioTA = int.Parse(itemExcel.versions[indiceVerExcel].price.Replace(",", ""));
-                                                itemExcel.versions[indiceVerExcel].price = (precioTA + 10000).ToString();
-                                            }
-                                            break;
-                                    }
-
-                                    if (itemExcel.versions[indiceVerExcel].name.ToUpper() != versionJson || itemExcel.versions[indiceVerExcel].price.Replace(",", "") != vehicleOfJson.trims[versionsCarIndex].price)
-                                    {
-                                        throw new Exception($"La informarción del vehículo no corresponde, Vehículo: {arrNameVehicles[0]} {versionJson} {arrNameVehicles[totWordsDes - 1]}, Precio: {vehicleOfJson.trims[versionsCarIndex].price}");
-                                    }
-                                    else
-                                    {
-
-                                    }
-
-                                    indiceVerExcel++;
+                                    case 6:
+                                        versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]}";
+                                        break;
+                                    case 7:
+                                        versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]} {arrNameVehicles[5]}";
+                                        break;
+                                    case 8:
+                                        if (arrNameVehicles[2] == "RF")
+                                        {
+                                            versionJson = $"{arrNameVehicles[4]} {arrNameVehicles[5]} {arrNameVehicles[6]}";
+                                        }
+                                        else if (arrNameVehicles[2] == "35°")
+                                        {
+                                            versionJson = $"{arrNameVehicles[5]} {arrNameVehicles[6]}";
+                                        }
+                                        else
+                                        {
+                                            versionJson = $"{arrNameVehicles[3]} {arrNameVehicles[4]} {arrNameVehicles[5]} {arrNameVehicles[6]}";
+                                        }
+                                        break;
+                                    default:
+                                        versionJson = $"{arrNameVehicles[3]}";
+                                        break;
                                 }
+
+                                switch (itemExcel.name)
+                                {
+                                    case "MAZDA2":
+                                        if (arrNameVehicles[totWordsDes - 1] == "TA" && (versionJson == "I" || versionJson == "I SPORT"))
+                                        {
+                                            indiceVerExcel = indiceVerExcel - 1;
+                                            int precioTA = int.Parse(itemExcel.versions[indiceVerExcel].price.Replace(",", ""));
+                                            itemExcel.versions[indiceVerExcel].price = (precioTA + 10000).ToString();
+                                        }
+                                        break;
+
+                                    case "MAZDA3":
+                                        if (arrNameVehicles[totWordsDes - 1] == "TA" && itemExcel.type.Contains("SEDÁN") && versionJson == "I")
+                                        {
+                                            indiceVerExcel = indiceVerExcel - 1;
+                                            int precioTA = int.Parse(itemExcel.versions[indiceVerExcel].price.Replace(",", ""));
+                                            itemExcel.versions[indiceVerExcel].price = (precioTA + 10000).ToString();
+                                        }
+                                        break;
+                                }
+
+                                if (itemExcel.versions[indiceVerExcel].name.ToUpper() != versionJson || itemExcel.versions[indiceVerExcel].price.Replace(",", "") != vehicleOfJson.trims[versionsCarIndex].price)
+                                {
+                                    throw new Exception($"La informarción del vehículo no corresponde, Vehículo: {arrNameVehicles[0]} {versionJson} {arrNameVehicles[totWordsDes - 1]}, Precio: {vehicleOfJson.trims[versionsCarIndex].price}");
+                                }
+                                else
+                                {
+
+                                }
+
+                                indiceVerExcel++;
                             }
                         }
-                    
+                    }
+
                     indexExcel++;
-                   
+
                 }
             }
             catch (Exception err)

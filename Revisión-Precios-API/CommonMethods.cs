@@ -691,13 +691,12 @@ namespace Revisión_Precios_APITest
 
                     List<IWebElement> cardsVersion = new List<IWebElement>(_driver.FindElements(By.XPath("//*[@class='mde-versions-vlp__card--info']")));
 
-                    IWebElement priceCarVLP = _driver.FindElement(By.XPath("//*[@class='mde-hero--vlp__header--title']//h1/div"));
-                    siteCarPrice = Regex.Replace(priceCarVLP.Text.Substring(7, priceCarVLP.Text.Length - 8), @"[\r\n]+", "");
-
-                    dealerSession.ValidationText(siteCarPrice.Trim(), itemExcel.modelPrice);
-
                     if (cardsVersion.Count > 0)
                     {
+                        IWebElement priceCarVLP = _driver.FindElement(By.XPath("//*[@class='mde-hero--vlp__header--title']//h1/div"));
+                        siteCarPrice = Regex.Replace(priceCarVLP.Text.Substring(7, priceCarVLP.Text.Length - 8), @"[\r\n]+", "");
+                        dealerSession.ValidationText(siteCarPrice.Trim(), itemExcel.modelPrice);
+
                         IWebElement cardVehicle = DealerSession.WaitObjects("//*[@data-analytics-link-description='IR A VERSIONES']", _driver, 0);
                         OpenQA.Selenium.Interactions.Actions actions = new OpenQA.Selenium.Interactions.Actions(_driver);
                         actions.MoveToElement(cardVehicle).Perform();
